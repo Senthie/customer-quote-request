@@ -71,3 +71,23 @@ def test_没有_qty列_不命中():
     prof = load_profile("ngv")
     rows = [["client", "country", "title"], ["ALDI Süd", "DE", "Titel 1"]]
     assert _extract_title_qty_matrix(rows, prof) == ({}, [], "")
+
+
+def test_合并时款量矩阵的_key_不被参考单顶掉():
+    """真实坑（A00142）：Peppa 参考单是主文件（键多），它给的 2027-03-15「see detailed
+    breakdown」会把矩阵的 2027-08-13 / 10 titles 顶掉 → 矩阵这三个键要优先。"""
+    from extract_fields import CustomerData, merge_customer_data
+
+    matrix = CustomerData(values={"versions": "10 titles", "delivery_date": "2027-08-13",
+                                  "quantity": "120000", "cd": "240"},
+                          layout="title_qty_matrix×10款×1档", profile_id="ngv")
+    ref = CustomerData(values={"versions": "see detailed breakdown",
+                               "delivery_date": "2027-03-15 00:00:00",
+                               "quantity": "90000", "cd": "240", "kd": "330"},
+                       layout="section_pairs×19", profile_id="ngv")
+    merged = merge_customer_data([("Peppa参考单.xlsx", ref), ("Titel+Mengen.xlsx", matrix)],
+                                 load_profile("ngv"))
+    assert merged.values["versions"] == "10 titles"
+    assert merged.values["delivery_date"] == "2027-08-13"
+    assert merged.values["quantity"] == "120000"
+    assert merged.values["kd"] == "330"          # 非矩阵键仍按主文件

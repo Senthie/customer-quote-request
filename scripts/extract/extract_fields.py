@@ -1660,7 +1660,13 @@ def merge_customer_data(items: list, profile: CustomerProfile, logger=None,
                           members=[name for name, _ in items])
 
     # ① 规范键：主文件优先，冲突留痕
+    #    例外：**款量矩阵**（Titel+Mengen 那种多市场表）给的 versions / delivery_date /
+    #    quantity 比分区表单准（分区表单常写「see detailed breakdown」或旧年份），
+    #    所以即使它不是主文件也用它覆盖 —— A00142 实测：Peppa 参考单的 2027-03-15 把
+    #    矩阵的 2027-08-13 顶掉了。
+    matrix_authoritative = ("versions", "delivery_date", "quantity")
     for name, data in ordered:
+        is_matrix = "title_qty_matrix" in str(data.layout or "")
         for key, value in (data.values or {}).items():
             val = str(value).strip() if value is not None else ""
             if not val:
@@ -1670,14 +1676,24 @@ def merge_customer_data(items: list, profile: CustomerProfile, logger=None,
                 merged.sources[key] = name
                 continue
             kept = str(merged.values.get(key) or "").strip()
-            if _norm_for_compare(kept) != _norm_for_compare(val):
+            if _norm_for_compare(kept) == _norm_for_compare(val):
+                continue
+            if is_matrix and key in matrix_authoritative:
                 merged.conflicts.append({
-                    "key": key,
-                    "kept": kept,
-                    "kept_from": merged.sources.get(key, primary_name),
-                    "other": val,
-                    "other_from": name,
+                    "key": key, "kept": val, "kept_from": name,
+                    "other": kept, "other_from": merged.sources.get(key, primary_name),
+                    "note": "款量矩阵优先（多市场表）",
                 })
+                merged.values[key] = value
+                merged.sources[key] = name
+                continue
+            merged.conflicts.append({
+                "key": key,
+                "kept": kept,
+                "kept_from": merged.sources.get(key, primary_name),
+                "other": val,
+                "other_from": name,
+            })
 
     # ② 数量档位 / 原始标签：第一个非空
     for _, data in ordered:
