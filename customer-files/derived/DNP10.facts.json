@@ -1,0 +1,206 @@
+{
+  "_source": "ERP 语料 /home/claw/train/custom_cpms_requie（历史真实单，只统计不推断）",
+  "code": "DNP10",
+  "rows": 154,
+  "cplb_top": [
+    {
+      "value": "普通揭页BB书",
+      "count": 69,
+      "pct": 44.8
+    },
+    {
+      "value": "冲形状普通BB书",
+      "count": 21,
+      "pct": 13.6
+    },
+    {
+      "value": "普通砌图BB书",
+      "count": 14,
+      "pct": 9.1
+    },
+    {
+      "value": "普通BB书",
+      "count": 12,
+      "pct": 7.8
+    },
+    {
+      "value": "普通拉卡机关BB书",
+      "count": 7,
+      "pct": 4.5
+    },
+    {
+      "value": "普通POP UP书",
+      "count": 6,
+      "pct": 3.9
+    }
+  ],
+  "zdfs_top": [
+    {
+      "value": "中线BB书",
+      "count": 105,
+      "pct": 68.2
+    },
+    {
+      "value": "快线BB书",
+      "count": 17,
+      "pct": 11.0
+    },
+    {
+      "value": "慢线BB书",
+      "count": 17,
+      "pct": 11.0
+    },
+    {
+      "value": "其他",
+      "count": 7,
+      "pct": 4.5
+    },
+    {
+      "value": "套装",
+      "count": 5,
+      "pct": 3.2
+    },
+    {
+      "value": "线圈书",
+      "count": 3,
+      "pct": 1.9
+    }
+  ],
+  "dwmc_top": [],
+  "bz_top": [],
+  "quantity_tiers_top": [
+    {
+      "tiers": [
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "count": 18,
+      "pct": 11.7
+    },
+    {
+      "tiers": [
+        30000,
+        40000,
+        50000
+      ],
+      "count": 9,
+      "pct": 5.8
+    },
+    {
+      "tiers": [
+        10000,
+        15000,
+        20000,
+        25000,
+        30000
+      ],
+      "count": 7,
+      "pct": 4.5
+    },
+    {
+      "tiers": [
+        80000,
+        90000,
+        100000,
+        110000
+      ],
+      "count": 6,
+      "pct": 3.9
+    },
+    {
+      "tiers": [
+        80000,
+        90000,
+        100000,
+        110000,
+        120000
+      ],
+      "count": 6,
+      "pct": 3.9
+    }
+  ],
+  "tiers_per_row_avg": 4.0,
+  "tzs_top": [],
+  "yys_top": [],
+  "size": {
+    "CD": {
+      "min": 135.0,
+      "median": 175.0,
+      "max": 265.0,
+      "n": 149
+    },
+    "KD": {
+      "min": 120.0,
+      "median": 160.0,
+      "max": 310.0,
+      "n": 149
+    },
+    "GD": null
+  },
+  "cpms_keywords_top": [
+    {
+      "value": "光油",
+      "count": 142,
+      "pct": 26.3
+    },
+    {
+      "value": "对裱",
+      "count": 110,
+      "pct": 20.4
+    },
+    {
+      "value": "光胶",
+      "count": 86,
+      "pct": 16.0
+    },
+    {
+      "value": "揭页",
+      "count": 83,
+      "pct": 15.4
+    },
+    {
+      "value": "夹层",
+      "count": 54,
+      "pct": 10.0
+    },
+    {
+      "value": "灰板",
+      "count": 33,
+      "pct": 6.1
+    },
+    {
+      "value": "拉卡",
+      "count": 11,
+      "pct": 2.0
+    },
+    {
+      "value": "哑胶",
+      "count": 7,
+      "pct": 1.3
+    },
+    {
+      "value": "胶装",
+      "count": 3,
+      "pct": 0.6
+    },
+    {
+      "value": "YO",
+      "count": 3,
+      "pct": 0.6
+    },
+    {
+      "value": "哑油",
+      "count": 2,
+      "pct": 0.4
+    },
+    {
+      "value": "UV",
+      "count": 2,
+      "pct": 0.4
+    }
+  ],
+  "remark4_pct": 100.0,
+  "khmbdj": null
+}

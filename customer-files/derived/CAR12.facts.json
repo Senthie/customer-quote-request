@@ -1,0 +1,239 @@
+{
+  "_source": "ERP 语料 /home/claw/train/custom_cpms_requie（历史真实单，只统计不推断）",
+  "code": "CAR12",
+  "rows": 273,
+  "cplb_top": [
+    {
+      "value": "普通音乐BB书(线路)",
+      "count": 45,
+      "pct": 16.5
+    },
+    {
+      "value": "其它套装",
+      "count": 41,
+      "pct": 15.0
+    },
+    {
+      "value": "冲形状普通BB书",
+      "count": 25,
+      "pct": 9.2
+    },
+    {
+      "value": "精装揭页BB书",
+      "count": 22,
+      "pct": 8.1
+    },
+    {
+      "value": "普通揭页BB书",
+      "count": 21,
+      "pct": 7.7
+    },
+    {
+      "value": "普通拉卡机关BB书",
+      "count": 20,
+      "pct": 7.3
+    }
+  ],
+  "zdfs_top": [
+    {
+      "value": "快线BB书",
+      "count": 63,
+      "pct": 23.1
+    },
+    {
+      "value": "慢线BB书",
+      "count": 62,
+      "pct": 22.7
+    },
+    {
+      "value": "套装",
+      "count": 41,
+      "pct": 15.0
+    },
+    {
+      "value": "中线BB书",
+      "count": 39,
+      "pct": 14.3
+    },
+    {
+      "value": "线圈书",
+      "count": 34,
+      "pct": 12.5
+    },
+    {
+      "value": "胶装/PAD书",
+      "count": 23,
+      "pct": 8.4
+    }
+  ],
+  "dwmc_top": [],
+  "bz_top": [],
+  "quantity_tiers_top": [
+    {
+      "tiers": [
+        5000,
+        8000
+      ],
+      "count": 13,
+      "pct": 4.8
+    },
+    {
+      "tiers": [
+        6000,
+        8000
+      ],
+      "count": 10,
+      "pct": 3.7
+    },
+    {
+      "tiers": [
+        8000,
+        10000
+      ],
+      "count": 10,
+      "pct": 3.7
+    },
+    {
+      "tiers": [
+        5000,
+        7500,
+        10000
+      ],
+      "count": 10,
+      "pct": 3.7
+    },
+    {
+      "tiers": [
+        4000,
+        5000,
+        6000
+      ],
+      "count": 9,
+      "pct": 3.3
+    }
+  ],
+  "tiers_per_row_avg": 3.36,
+  "tzs_top": [
+    {
+      "value": "2",
+      "count": 40,
+      "pct": 36.7
+    },
+    {
+      "value": "6",
+      "count": 25,
+      "pct": 22.9
+    },
+    {
+      "value": "4",
+      "count": 18,
+      "pct": 16.5
+    },
+    {
+      "value": "3",
+      "count": 14,
+      "pct": 12.8
+    }
+  ],
+  "yys_top": [
+    {
+      "value": "5",
+      "count": 2,
+      "pct": 50.0
+    },
+    {
+      "value": "8",
+      "count": 1,
+      "pct": 25.0
+    },
+    {
+      "value": "4",
+      "count": 1,
+      "pct": 25.0
+    }
+  ],
+  "size": {
+    "CD": {
+      "min": 105.0,
+      "median": 192.0,
+      "max": 470.0,
+      "n": 257
+    },
+    "KD": {
+      "min": 148.0,
+      "median": 190.0,
+      "max": 600.0,
+      "n": 257
+    },
+    "GD": {
+      "min": 10.0,
+      "median": 28.0,
+      "max": 28.0,
+      "n": 25
+    }
+  },
+  "cpms_keywords_top": [
+    {
+      "value": "光油",
+      "count": 207,
+      "pct": 17.7
+    },
+    {
+      "value": "对裱",
+      "count": 174,
+      "pct": 14.9
+    },
+    {
+      "value": "UV",
+      "count": 135,
+      "pct": 11.5
+    },
+    {
+      "value": "夹层",
+      "count": 133,
+      "pct": 11.4
+    },
+    {
+      "value": "揭页",
+      "count": 74,
+      "pct": 6.3
+    },
+    {
+      "value": "灰板",
+      "count": 71,
+      "pct": 6.1
+    },
+    {
+      "value": "光胶",
+      "count": 63,
+      "pct": 5.4
+    },
+    {
+      "value": "发声器",
+      "count": 50,
+      "pct": 4.3
+    },
+    {
+      "value": "贴纸",
+      "count": 47,
+      "pct": 4.0
+    },
+    {
+      "value": "YO",
+      "count": 43,
+      "pct": 3.7
+    },
+    {
+      "value": "骑马钉",
+      "count": 39,
+      "pct": 3.3
+    },
+    {
+      "value": "哑油",
+      "count": 37,
+      "pct": 3.2
+    }
+  ],
+  "remark4_pct": 100.0,
+  "khmbdj": null
+}

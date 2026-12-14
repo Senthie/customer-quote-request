@@ -1,0 +1,228 @@
+{
+  "_source": "ERP 语料 /home/claw/train/custom_cpms_requie（历史真实单，只统计不推断）",
+  "code": "TEV21",
+  "rows": 130,
+  "cplb_top": [
+    {
+      "value": "PAD头书",
+      "count": 32,
+      "pct": 24.6
+    },
+    {
+      "value": "精装BB书",
+      "count": 28,
+      "pct": 21.5
+    },
+    {
+      "value": "贴纸骑钉书",
+      "count": 23,
+      "pct": 17.7
+    },
+    {
+      "value": "PAD头书(全封面)",
+      "count": 11,
+      "pct": 8.5
+    },
+    {
+      "value": "普通YO书",
+      "count": 9,
+      "pct": 6.9
+    },
+    {
+      "value": "无线胶装书",
+      "count": 8,
+      "pct": 6.2
+    }
+  ],
+  "zdfs_top": [
+    {
+      "value": "胶装/PAD书",
+      "count": 54,
+      "pct": 41.5
+    },
+    {
+      "value": "快线BB书",
+      "count": 34,
+      "pct": 26.2
+    },
+    {
+      "value": "骑马钉",
+      "count": 24,
+      "pct": 18.5
+    },
+    {
+      "value": "线圈书",
+      "count": 10,
+      "pct": 7.7
+    },
+    {
+      "value": "精装书",
+      "count": 4,
+      "pct": 3.1
+    },
+    {
+      "value": "套装",
+      "count": 2,
+      "pct": 1.5
+    }
+  ],
+  "dwmc_top": [],
+  "bz_top": [],
+  "quantity_tiers_top": [
+    {
+      "tiers": [
+        10000,
+        12000,
+        14000
+      ],
+      "count": 24,
+      "pct": 18.5
+    },
+    {
+      "tiers": [
+        5000,
+        6000,
+        7000,
+        8000,
+        10000
+      ],
+      "count": 21,
+      "pct": 16.2
+    },
+    {
+      "tiers": [
+        10000,
+        12000
+      ],
+      "count": 8,
+      "pct": 6.2
+    },
+    {
+      "tiers": [
+        20000,
+        24000,
+        28000
+      ],
+      "count": 6,
+      "pct": 4.6
+    },
+    {
+      "tiers": [
+        16000,
+        20000,
+        24000
+      ],
+      "count": 5,
+      "pct": 3.8
+    }
+  ],
+  "tiers_per_row_avg": 3.55,
+  "tzs_top": [
+    {
+      "value": "2",
+      "count": 59,
+      "pct": 64.1
+    },
+    {
+      "value": "4",
+      "count": 30,
+      "pct": 32.6
+    },
+    {
+      "value": "6",
+      "count": 2,
+      "pct": 2.2
+    },
+    {
+      "value": "3",
+      "count": 1,
+      "pct": 1.1
+    }
+  ],
+  "yys_top": [
+    {
+      "value": "2",
+      "count": 1,
+      "pct": 100.0
+    }
+  ],
+  "size": {
+    "CD": {
+      "min": 100.0,
+      "median": 200.0,
+      "max": 280.0,
+      "n": 128
+    },
+    "KD": {
+      "min": 70.0,
+      "median": 200.0,
+      "max": 311.0,
+      "n": 128
+    },
+    "GD": null
+  },
+  "cpms_keywords_top": [
+    {
+      "value": "光油",
+      "count": 88,
+      "pct": 20.7
+    },
+    {
+      "value": "灰板",
+      "count": 67,
+      "pct": 15.7
+    },
+    {
+      "value": "哑油",
+      "count": 48,
+      "pct": 11.3
+    },
+    {
+      "value": "贴纸",
+      "count": 40,
+      "pct": 9.4
+    },
+    {
+      "value": "揭页",
+      "count": 30,
+      "pct": 7.0
+    },
+    {
+      "value": "UV",
+      "count": 28,
+      "pct": 6.6
+    },
+    {
+      "value": "哑胶",
+      "count": 26,
+      "pct": 6.1
+    },
+    {
+      "value": "骑马钉",
+      "count": 19,
+      "pct": 4.5
+    },
+    {
+      "value": "局部UV",
+      "count": 17,
+      "pct": 4.0
+    },
+    {
+      "value": "胶装",
+      "count": 16,
+      "pct": 3.8
+    },
+    {
+      "value": "YO",
+      "count": 10,
+      "pct": 2.3
+    },
+    {
+      "value": "光胶",
+      "count": 10,
+      "pct": 2.3
+    }
+  ],
+  "remark4_pct": 100.0,
+  "khmbdj": null
+}

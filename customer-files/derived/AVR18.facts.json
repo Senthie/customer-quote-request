@@ -1,0 +1,117 @@
+{
+  "_source": "ERP 语料 /home/claw/train/custom_cpms_requie（历史真实单，只统计不推断）",
+  "code": "AVR18",
+  "rows": 6,
+  "cplb_top": [
+    {
+      "value": "方脊精装音乐书(线路)",
+      "count": 4,
+      "pct": 66.7
+    },
+    {
+      "value": "精装车线音乐书(线路)",
+      "count": 2,
+      "pct": 33.3
+    }
+  ],
+  "zdfs_top": [
+    {
+      "value": "精装书",
+      "count": 4,
+      "pct": 66.7
+    },
+    {
+      "value": "车线书",
+      "count": 2,
+      "pct": 33.3
+    }
+  ],
+  "dwmc_top": [],
+  "bz_top": [],
+  "quantity_tiers_top": [
+    {
+      "tiers": [
+        2000,
+        3000
+      ],
+      "count": 3,
+      "pct": 50.0
+    },
+    {
+      "tiers": [
+        3000,
+        5000
+      ],
+      "count": 2,
+      "pct": 33.3
+    },
+    {
+      "tiers": [
+        6000,
+        10000,
+        15000,
+        20000
+      ],
+      "count": 1,
+      "pct": 16.7
+    }
+  ],
+  "tiers_per_row_avg": 2.33,
+  "tzs_top": [
+    {
+      "value": "2",
+      "count": 1,
+      "pct": 100.0
+    }
+  ],
+  "yys_top": [],
+  "size": {
+    "CD": {
+      "min": 210.0,
+      "median": 210.0,
+      "max": 210.0,
+      "n": 6
+    },
+    "KD": {
+      "min": 297.0,
+      "median": 297.0,
+      "max": 297.0,
+      "n": 6
+    },
+    "GD": null
+  },
+  "cpms_keywords_top": [
+    {
+      "value": "灰板",
+      "count": 6,
+      "pct": 20.0
+    },
+    {
+      "value": "光胶",
+      "count": 6,
+      "pct": 20.0
+    },
+    {
+      "value": "哑油",
+      "count": 6,
+      "pct": 20.0
+    },
+    {
+      "value": "锁线",
+      "count": 6,
+      "pct": 20.0
+    },
+    {
+      "value": "夹层",
+      "count": 5,
+      "pct": 16.7
+    },
+    {
+      "value": "哑胶",
+      "count": 1,
+      "pct": 3.3
+    }
+  ],
+  "remark4_pct": 100.0,
+  "khmbdj": null
+}
