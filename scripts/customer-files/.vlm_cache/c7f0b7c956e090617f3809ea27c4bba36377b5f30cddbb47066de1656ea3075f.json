@@ -1,0 +1,51 @@
+{
+ "doc_type": "spec_table",
+ "titles": [
+  "Stickerbuch Bauernhof"
+ ],
+ "specs": {
+  "finished_size_mm": "210 x 148 mm",
+  "extent_pp": 24,
+  "paper_gsm": [
+   "170 g/m²"
+  ],
+  "print_colors": [
+   "4/4"
+  ],
+  "binding": "Klebebindung",
+  "finish": [],
+  "special": []
+ },
+ "quantities": [
+  "5.000",
+  "8.000"
+ ],
+ "languages": [
+  "Deutsch"
+ ],
+ "raw_text": [
+  "Format: 210 x 148 mm",
+  "Innenteil: 170 g/m² Bilderdruck matt",
+  "Karton: 43 x 31 x 26 cm"
+ ],
+ "evidence": [
+  {
+   "field": "paper_gsm",
+   "quote": "Innenteil: 170 g/m² Bilderdruck matt",
+   "where": "第2行"
+  }
+ ],
+ "unknowns": [
+  "装订方式图上未写明"
+ ],
+ "conflicts": [],
+ "_meta": {
+  "file": "icon.png",
+  "kind": "image",
+  "model": "FakeVL",
+  "latency_s": 0.1,
+  "frames": 1,
+  "usage": {},
+  "raw_reply": "{\"doc_type\": \"spec_table\", \"titles\": [\"Stickerbuch Bauernhof\"], \"specs\": {\"finished_size_mm\": \"210 x 148 mm\", \"extent_pp\": 24, \"paper_gsm\": [\"170 g/m\\u00b2\"], \"print_colors\": [\"4/4\"], \"binding\": \"Klebebindung\", \"finish\": [], \"special\": []}, \"quantities\": [\"5.000\", \"8.000\"], \"languages\": [\"Deutsch\"], \"raw_text\": [\"Format: 210 x 148 mm\", \"Innenteil: 170 g/m\\u00b2 Bilderdruck matt\", \"Karton: 43 x 31 x 26 cm\"], \"evidence\": [{\"field\": \"paper_gsm\", \"quote\": \"Innenteil: 170 g/m\\u00b2 Bilderdruck matt\", \"where\": \"\\u7b2c2\\u884c\"}], \"unknowns\": [\"\\u88c5\\u8ba2\\u65b9\\u5f0f\\u56fe\\u4e0a\\u672a\\u5199\\u660e\"], \"conflicts\": []}"
+ }
+}

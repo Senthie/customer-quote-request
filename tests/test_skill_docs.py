@@ -86,7 +86,9 @@ def test_每个客户档案都有对应子技能():
 
 
 def test_子技能不会指向不存在的客户():
-    dirs = sorted(p.name for p in SKILLS_DIR.glob("customer-quote-*") if p.is_dir())
+    # 主技能目录 customer-quote-request 不是客户子技能，排除掉
+    dirs = sorted(p.name for p in SKILLS_DIR.glob("customer-quote-*")
+                  if p.is_dir() and p.name != "customer-quote-request")
     known = {f"customer-quote-{cid}" for cid in list_profiles()}
     assert dirs, "skills/ 下应至少有一个客户子技能"
     extra = [d for d in dirs if d not in known]

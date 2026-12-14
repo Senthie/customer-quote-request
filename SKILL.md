@@ -206,13 +206,20 @@ uv run ./scripts/product_type.py --text customer-files/processed/<task> \
 
 ## 7. 子技能：客户与书型（重构方向）
 
-**客户子技能 = 一个客户一个独立 skill**（`customer-quote-ngv` / `-igl` / `-car12` / `-psn22` /
-`-priddy` / `-nosycrow` / `-ullmann` …），装该客户的：附件形态、抽取范式、字段默认、数量档口径、
+**客户子技能 = 一个客户一个独立 skill**，装该客户的：附件形态、抽取范式、习惯值清单、数量档口径、
 口径雷区、检查清单。**处理某客户前先加载它**，总纲不再重复。
 
-**书型子技能 = 一类书一个独立 skill**（`booktype-bb` / `-board-sound` / `-board-flip` /
-`-sticker-saddle` / `-shape-saddle` / `-yo-wire` / `-hardcover` / `-popup` / `-perfect-pad` / `-set`），
-装该类型的 CPMS 骨架、必填行、常见工艺、成本大头、易错点。
+已建：`customer-quote-ngv`、`customer-quote-igl`、`customer-quote-priddy`、`customer-quote-psn22`、
+`customer-quote-nosycrow`、`customer-quote-ullmann`（这六家有真实历史单、已校准），
+另有骨架待补：`customer-quote-car12`、`customer-quote-tev21`、`customer-quote-dnp10`、
+`customer-quote-dvg12`、`customer-quote-mop17`、`customer-quote-usb18`、`customer-quote-avr18`、
+`customer-quote-pen21`（档案 `status: draft`，抽取范式仍是「待补」）。
+
+**书型子技能 = 一类书一个独立 skill**，装该类型的 CPMS 骨架、必填行、典型材料、成本大头、高频报错、
+真实 CPMS 范例（语料原文）：`booktype-bb-plain`（普通/精装/冲形状BB）、`booktype-bb-interactive`
+（拉卡/揭页/毛毡）、`booktype-bb-sound`（发声/线路）、`booktype-perfect`（无线/锁线胶装）、
+`booktype-hardcover`（方脊/圆脊/假精装）、`booktype-yo`（YO/蛇圈）、`booktype-set`（套装）、
+`booktype-saddle`（骑钉）、`booktype-pad`（PAD头）、`booktype-sticker`（贴纸骑钉）。
 
 **客户习惯工作单（2026-11-25 森西定）**：每个客户一份 `customers/<CODE>.yaml` 作为**只读模板**
 （ERP 59 字段口径 + 该客户的历史习惯值）；报价进来后**复制**成

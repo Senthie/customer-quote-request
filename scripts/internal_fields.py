@@ -1,59 +1,28 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""兼容 shim：真实现已移到 `scripts/lib/internal_fields.py`。
+
+- CLI（cron / 文档 / 旧命令 `scripts/internal_fields.py`）→ 参数原样转发；
+- import（`import internal_fields` / `from internal_fields import x`）→ 把自己换成真模块（sys.modules 改写），
+  行为与分层前一致，monkeypatch 作用在真模块上。
 """
-internal_fields.py - 内部导出字段（我方自用，不是 ERP 表单字段）
+import importlib.util
+import pathlib
+import runpy
+import sys
 
-单一真源：`assets/internal_export_fields.yaml`
+_HERE = pathlib.Path(__file__).resolve().parent
+for _g in ('lib', 'extract', 'audit', 'push', 'tools'):
+    _p = str(_HERE / _g)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-这些字段**追加在 59 个 ERP 键之后**，不参与 ERP 字典校验、不占 59 键的位置。
-用途（业务 2026-09-24）：
-  * `ID`      —— 标注本次执行的任务，方便「产物 ↔ 日志」对回去
-  * `CPMC_ZH` —— 产品名称的中文表达（`CPMC` 只放英文表达）
-  * `Reminder`—— 给业务的提醒（如报价截止日已过期）
-  * `version` —— 当前配置的版本，方便技能迭代时辨认产物出自哪一代口径
-
-用法：
-    from internal_fields import load_internal_fields, internal_field_keys
-    fields = load_internal_fields()          # [{key, label, source, notes}, …]
-    keys = internal_field_keys()             # ["ID", "CPMC_ZH"]
-"""
-from __future__ import annotations
-
-from pathlib import Path
-from typing import Any, Optional
-
-import yaml
-
-REPO_ROOT = Path(__file__).resolve().parent.parent
-INTERNAL_FIELDS_PATH = REPO_ROOT / "assets" / "internal_export_fields.yaml"
-
-
-def load_internal_fields(path: Optional[Path] = None) -> list[dict[str, Any]]:
-    """读内部字段声明（保持文件里的顺序 = 产物里的追加顺序）。"""
-    src = Path(path) if path else INTERNAL_FIELDS_PATH
-    if not src.exists():
-        return []
-    with open(src, "r", encoding="utf-8") as f:
-        raw = yaml.safe_load(f) or {}
-    fields = raw.get("fields") or []
-    out: list[dict[str, Any]] = []
-    for item in fields:
-        if isinstance(item, dict) and item.get("key"):
-            out.append(dict(item))
-    return out
-
-
-def internal_field_keys(path: Optional[Path] = None) -> list[str]:
-    """内部字段的键名（顺序敏感）。"""
-    return [str(f["key"]) for f in load_internal_fields(path)]
-
+_TARGET = _HERE / "lib" / "internal_fields.py"
 
 if __name__ == "__main__":
-    import sys
-
-    fields = load_internal_fields()
-    if not fields:
-        print(f"（没有内部字段声明：{INTERNAL_FIELDS_PATH}）")
-        sys.exit(0)
-    print(f"内部导出字段（{len(fields)} 个，追加在 59 个 ERP 键之后）：{INTERNAL_FIELDS_PATH}")
-    for i, f in enumerate(fields, 1):
-        print(f"  {i}. {f['key']:<10} {f.get('label', ''):<12} source={f.get('source', '')}")
+    runpy.run_path(str(_TARGET), run_name="__main__")
+else:
+    _spec = importlib.util.spec_from_file_location(__name__, _TARGET)
+    _mod = importlib.util.module_from_spec(_spec)
+    sys.modules[__name__] = _mod
+    _spec.loader.exec_module(_mod)

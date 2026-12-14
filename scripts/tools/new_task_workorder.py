@@ -3,7 +3,7 @@
 """客户习惯工作单：模板生成 + 按任务复制。
 
 口径（2026-11-25 森西定）：
-  · 每个客户一份**只读模板** `customers/<id>.workorder-template.yaml`
+  · 每个客户一份**只读模板** `customers/_<id>.workorder-template.yaml`（下划线开头=不算客户档案）
   · 报价进来时复制成 `customer-files/pending/<task>/<客户简写>-<task>.yaml`，只填副本
   · 字段集 = ERP 报价需求录入的 59 个字段（`assets/erp_form_schema.yaml`）
   · 每个字段带 `value / source / evidence`，source ∈ customer | template | agent | derived | ""
@@ -73,7 +73,7 @@ def build(cid: str) -> pathlib.Path:
         },
         "fields": fields,
     }
-    out = CUSTOMERS / f"{cid}.workorder-template.yaml"
+    out = CUSTOMERS / f"_{cid}.workorder-template.yaml"
     header = (
         f"# {code} 客户习惯工作单模板（只读）\n"
         "# 由 scripts/tools/new_task_workorder.py build 生成，别手改；改客户习惯请改档案\n"
@@ -88,7 +88,7 @@ def build(cid: str) -> pathlib.Path:
 def new(cid: str, task: str, from_json: pathlib.Path | None, out_dir: pathlib.Path | None) -> pathlib.Path:
     prof = customer_profile(cid)
     code = (prof.get("erp_khzl") or [cid.upper()])[0]
-    tpl = CUSTOMERS / f"{cid}.workorder-template.yaml"
+    tpl = CUSTOMERS / f"_{cid}.workorder-template.yaml"
     if not tpl.exists():
         tpl = build(cid)
     doc = yaml.safe_load(tpl.read_text(encoding="utf-8"))

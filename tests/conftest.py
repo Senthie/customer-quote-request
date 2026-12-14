@@ -15,7 +15,9 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 
-for path in (REPO_ROOT, SCRIPTS_DIR):
+# 2026-11-27 scripts 分层后：各分组目录也要进 import 路径（脚本之间仍是扁平 import）
+GROUPS = ("lib", "extract", "audit", "push", "tools")
+for path in (REPO_ROOT, SCRIPTS_DIR, *[SCRIPTS_DIR / g for g in GROUPS]):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 

@@ -1,0 +1,23 @@
+{
+ "doc_type": "logo_banner",
+ "titles": [],
+ "specs": {},
+ "quantities": [],
+ "languages": [],
+ "raw_text": [
+  "vermag",
+  "DIE ZUKUNFT IST BUCH"
+ ],
+ "evidence": [],
+ "unknowns": [],
+ "conflicts": [],
+ "_meta": {
+  "file": "sig.png",
+  "kind": "image",
+  "model": "FakeVL",
+  "latency_s": 0.1,
+  "frames": 1,
+  "usage": {},
+  "raw_reply": "{\"doc_type\": \"logo_banner\", \"titles\": [], \"specs\": {}, \"quantities\": [], \"languages\": [], \"raw_text\": [\"vermag\", \"DIE ZUKUNFT IST BUCH\"], \"evidence\": [], \"unknowns\": [], \"conflicts\": []}"
+ }
+}

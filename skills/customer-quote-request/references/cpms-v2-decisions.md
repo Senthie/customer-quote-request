@@ -94,5 +94,5 @@
 cd /home/claw/customer-quote-request
 uv run ./scripts/cpms_lint.py <产物 ERP.json>     # 退出码 = error 数，必须 0
 uv run pytest tests/test_cpms_lint.py tests/test_cpms_doc_samples.py -q
-uv run python -m erp_view --no-open                # 「未完成」红徽章（CPMS 空 / 中文品名占位）
+uv run ./scripts/erp_viewer.py --no-open                # 「未完成」红徽章（CPMS 空 / 中文品名占位）
 ```

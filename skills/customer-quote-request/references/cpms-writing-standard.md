@@ -92,7 +92,7 @@
 uv run ./scripts/cpms_lint.py <产物 ERP.json>          # 退出码 = error 数，必须 0
 uv run ./scripts/cpms_lint.py <产物 ERP.json> --fix    # 机械修复（版式/单位/同义词/印色补 C）
 uv run pytest tests/test_cpms_doc_samples.py -q        # 文档里的样例必须仍然零违规
-uv run python -m erp_view --no-open                    # 「未完成」徽章：CPMS 空 / CPMC_ZH 占位符
+uv run ./scripts/erp_viewer.py --no-open                    # 「未完成」徽章：CPMS 空 / CPMC_ZH 占位符
 ```
 
 `--fix` 的边界（2026-10-19 业务拍板后）：
