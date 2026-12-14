@@ -49,3 +49,6 @@ customers/_draft_*.yaml
 
 # 测试缓存
 .pytest_cache/
+
+# 分层重构后测试曾误写到 scripts/ 下的缓存（2026-12-14 清理）
+scripts/customer-files/
