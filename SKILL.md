@@ -89,6 +89,11 @@ uv run ./scripts/main.py customer-files/pending/询价包.zip --customer auto
 `__MACOSX` / `.DS_Store` / `Thumbs.db` / `~$` / 隐藏文件跳过并记账；zip 拒绝绝对路径与 `..`，
 上限 200 文件 / 解压 200 MB。
 
+**款量矩阵表**（NGV 的 `Titel+Mengen` / `Overview of Countries, Quantities, and Titles`：
+每个 title 一行、数量在 `QTY per title` 列、多个市场分块）：由 `layout.title_qty_matrix`
+策略解析（档案开关，NGV 已开）。取**首块市场**的款数/单款/ETD，`quantity` 落首块合计，
+`quantity.mode=single` 时再由 `main.py` 按款数均分成 CPSL1；市场数不拿来当语言数。
+
 ## 2. 标准流程（六步）
 
 ```bash

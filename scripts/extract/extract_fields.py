@@ -892,6 +892,108 @@ def _extract_lidl_anlage(rows: list, profile: CustomerProfile, logger=None,
     return values, labels, layout, []
 
 
+# ── 款量矩阵（Titel+Mengen / Overview 表：每个 title 一行，数量在右侧列）────
+_TQM_HEADERS = {
+    "title": re.compile(r"^\s*(?:title|titel)\s*$", re.I),
+    "country": re.compile(r"^\s*(?:country|land)\s*$", re.I),
+    "etd": re.compile(r"^\s*ETD\s*$", re.I),
+    "per_title": re.compile(r"QTY\s*per\s*title", re.I),
+    "total": re.compile(r"QTY\s*(?:to\s*print|total)", re.I),
+}
+
+
+def _tqm_date(text: str) -> str:
+    m = re.match(r"\s*(\d{4}-\d{2}-\d{2})", str(text or ""))
+    return m.group(1) if m else ""
+
+
+def _extract_title_qty_matrix(rows: list, profile: CustomerProfile, logger=None):
+    """款量矩阵 → (values, tiers, layout)。档案没开 `layout.title_qty_matrix` 就直接返回空。
+
+    这种表通常按「市场/数量场景」分成多块：每块都是 `Titel 1..N` + 同一档数量，
+    块之间用合计行隔开（合计行没有 title）。所以按块解析：
+      · `quantity.mode=single`（NGV 默认：客户只给一个总数）→ 取**第一块**的档位当唯一档，
+        其余块只在日志里列出来，不污染 CPSL；
+      · `quantity.mode=tiers` → 把所有块的档位去重升序当档位（上限 10，与 CPSL1~10 对齐）。
+    款数/语言数/ETD 一律取第一块（第一块代表主市场）。
+    """
+    cfg = profile.rule("layout.title_qty_matrix", {}) or {}
+    if not isinstance(cfg, dict) or not cfg.get("enabled", False):
+        return {}, [], ""
+
+    header_idx, cols = -1, {}
+    for r, row in enumerate(rows):
+        found: dict = {}
+        for c, cell in enumerate(row):
+            text = str(cell or "").strip()
+            if not text:
+                continue
+            for key, pattern in _TQM_HEADERS.items():
+                if key not in found and pattern.search(text):
+                    found[key] = c
+                    break
+        if "per_title" in found and "title" in found:
+            header_idx, cols = r, found
+            break
+    if header_idx < 0:
+        return {}, [], ""
+
+    def cell(row, key: str) -> str:
+        c = cols.get(key)
+        if c is None or c >= len(row) or row[c] in (None, ""):
+            return ""
+        return str(row[c]).strip()
+
+    # ── 切块：连续「有 title 且 per_title 是数字」的行算一块 ──
+    blocks: list = []
+    cur: list = []
+    for row in rows[header_idx + 1:]:
+        title = cell(row, "title")
+        qty = _plain_int(cell(row, "per_title"))
+        if title and qty:
+            cur.append({"title": title, "qty": qty,
+                        "country": cell(row, "country"),
+                        "etd": _tqm_date(cell(row, "etd"))})
+            continue
+        if cur:
+            blocks.append(cur)
+            cur = []
+    if cur:
+        blocks.append(cur)
+    if not blocks:
+        return {}, [], ""
+
+    first = blocks[0]
+    titles = {b["title"] for b in first}
+    langs = {b["country"] for b in first if b["country"]}
+    etd = next((b["etd"] for b in first if b["etd"]), "")
+    total = sum(b["qty"] for b in first)
+
+    mode = str(profile.rule("quantity.mode", "tiers")).strip().lower()
+    all_tiers = sorted({b["qty"] for block in blocks for b in block})
+    tiers = ([first[0]["qty"]] if mode == "single" else all_tiers[:10])
+
+    parts = [f"{len(titles)} titles"]
+    if langs and len(blocks) == 1:
+        parts.append(f"{len(langs)} languages")
+    values = {"versions": ", ".join(parts)}
+    if len(blocks) > 1:
+        # 多市场（每个国家一块）：市场数 ≠ 语言数（DE/AT/CH 可能同一德文版），
+        # 不在这里猜语言数 —— 只记下市场数，语言数留给业务/档案口径。
+        values["matrix_markets"] = str(len(blocks))
+    if etd:
+        values["delivery_date"] = etd
+    if total:
+        values["quantity_total"] = str(total)
+        values["quantity"] = str(total)
+    layout = f"title_qty_matrix×{len(titles)}款×{len(tiers)}档"
+    if logger is not None:
+        logger.info(f"  款量矩阵: 块数={len(blocks)} 首块款数={len(titles)} 语言={len(langs)} "
+                    f"首块单款={first[0]['qty']} 首块合计={total} ETD={etd or '?'}"
+                    + (f" 全部块档位={all_tiers}" if len(blocks) > 1 else ""))
+    return values, tiers, layout
+
+
 def _extract_product_table(rows: list, profile: CustomerProfile, logger=None,
                            sheet_name: str = "",
                            entries_out: Optional[list] = None) -> tuple:
@@ -1228,8 +1330,18 @@ def extract_from_workbook(file_path: str, profile: CustomerProfile, logger=None,
         products: list = []
         values, raw_labels, layout, unmatched = _extract_rows(
             rows, profile, logger, sheet_name=str(name), products_out=products)
+        # 款量矩阵（Titel+Mengen）：每款一行 + QTY per title 列，档案开启时才跑
+        tqm_values, tqm_tiers, tqm_layout = _extract_title_qty_matrix(rows, profile, logger)
+        if tqm_values:
+            for _k, _v in tqm_values.items():
+                if not str(values.get(_k) or "").strip():
+                    values[_k] = _v
+            if tqm_layout:
+                layout = f"{layout}+{tqm_layout}" if layout else tqm_layout
         # 档位识别先不逐表打日志（会在错误的表上报 WARN），选定主表后统一打一次
         tiers = extract_quantity_tiers(rows, profile, logger=None) if wants_tiers else []
+        if not tiers and tqm_tiers and wants_tiers:
+            tiers = tqm_tiers
         blocks = [cell for row in rows for cell in row if cell]
         # 整行拼接：把同一行的非空格再拼一份进扫描 haystack。
         # 单格 haystack 本身是按换行拼的，`\s` 能跨行，所以 `210` / `mm side`
@@ -1241,6 +1353,7 @@ def extract_from_workbook(file_path: str, profile: CustomerProfile, logger=None,
             "name": str(name), "rows": rows, "values": values,
             "raw_labels": raw_labels, "layout": layout, "tiers": tiers, "blocks": blocks,
             "unmatched": unmatched, "row_texts": row_texts, "products": products,
+            "matrix_values": tqm_values,
         })
 
     if not per_sheet:
@@ -1265,6 +1378,16 @@ def extract_from_workbook(file_path: str, profile: CustomerProfile, logger=None,
             unmatched.extend(extra.get("unmatched") or [])
             if filled:
                 log(f"  从工作表 {extra['name']} 补到 {len(filled)} 个字段: {filled}")
+
+    # 款量矩阵的 versions / 交货日期 / 数量比分区表单更准
+    # （分区表单常写「see detailed breakdown」，数量只给一个模糊值）
+    matrix = next((s for s in per_sheet if s.get("matrix_values")), None)
+    if matrix:
+        for _k in ("versions", "delivery_date", "quantity"):
+            _v = matrix["matrix_values"].get(_k)
+            if _v:
+                values[_k] = _v
+        log(f"  款量矩阵覆盖 versions/delivery_date/quantity ← 工作表 {matrix['name']}")
 
     tiers = primary["tiers"] or next((s["tiers"] for s in per_sheet if s["tiers"]), [])
     if not wants_tiers:

@@ -400,6 +400,11 @@ rules:
     default: 半返单旧产品          # 返单/查得到历史单时的默认档
     new_when_no_history: 新产品    # 客户没提返单、ERP 也查不到 → 新产品
   layout:
+    # 款量矩阵（2026-12-14）：`Titel+Mengen` / `Overview of Countries, Quantities, and Titles`
+    # 那种「每个 title 一行、数量在右侧列（QTY per title / QTY to print）」的表。
+    # 没有它时 CPSL 全 0、versions 缺失（TZS/YYS 乱）、交货日期空 —— A00142 实测。
+    title_qty_matrix:
+      enabled: true
     # NGV 只用 section_pairs。**不要**加 auto_pairs —— NGV 表里 `paper`
     # 这类标签在 B 列反复出现，平铺策略会抓出一堆错值（校准前实测：
     # format 变成 145、series_name 变成签字人 Ebers, Lea）。
