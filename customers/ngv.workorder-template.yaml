@@ -1,0 +1,255 @@
+# NGV10 客户习惯工作单模板（只读）
+# 由 scripts/tools/new_task_workorder.py build 生成，别手改；改客户习惯请改档案
+# customers/ngv.yaml 后重新 build。
+# 字段来源：template=客户习惯默认 / customer=客户原文 / agent=我方补 / derived=换算
+_meta:
+  kind: customer-workorder-template
+  customer: NGV10
+  profile_id: ngv
+  spec: ERP 报价需求录入 59 字段（assets/erp_form_schema.yaml）
+  built_at: '2026-11-27'
+  note: 只读模板，不要直接改；复制成 pending/<task>/<客户简写>-<task>.yaml 再填。
+fields:
+  BDBH:
+    value: ''
+    source: ''
+    evidence: ''
+  YWY:
+    value: KM
+    source: template
+    evidence: erp_fixed（ngv.yaml，无条件覆盖）
+  KHZL:
+    value: ''
+    source: ''
+    evidence: ''
+  GDY:
+    value: ''
+    source: ''
+    evidence: ''
+  CPMX:
+    value: ''
+    source: ''
+    evidence: ''
+  Remark:
+    value: ''
+    source: ''
+    evidence: ''
+  CPDL:
+    value: 书版
+    source: template
+    evidence: erp_fixed（ngv.yaml，无条件覆盖）
+  CPLB:
+    value: ''
+    source: ''
+    evidence: ''
+  Drop_SJFX:
+    value: ''
+    source: ''
+    evidence: ''
+  ZDFS:
+    value: ''
+    source: ''
+    evidence: ''
+  CPMC:
+    value: ''
+    source: ''
+    evidence: ''
+  TZS:
+    value: ''
+    source: ''
+    evidence: ''
+  YYS:
+    value: ''
+    source: template
+    evidence: erp_fixed（ngv.yaml，无条件覆盖）
+  DWMC:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL1:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL2:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL3:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL4:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL5:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL6:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL7:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL8:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL9:
+    value: ''
+    source: ''
+    evidence: ''
+  CPSL10:
+    value: ''
+    source: ''
+    evidence: ''
+  BZ:
+    value: 美元
+    source: template
+    evidence: 客户目标价一律美元（长期口径）；询价写别的币种就听客户的
+  KHMBDJ:
+    value: ''
+    source: ''
+    evidence: ''
+  CD:
+    value: ''
+    source: ''
+    evidence: ''
+  KD:
+    value: ''
+    source: ''
+    evidence: ''
+  GD:
+    value: ''
+    source: ''
+    evidence: ''
+  BZFS:
+    value: 纸箱包装
+    source: template
+    evidence: 包装方式默认纸箱包装（4 份导出逐字相同）
+  TBLX:
+    value: 不打卡板
+    source: template
+    evidence: 台板类型默认不打卡板（ERP 枚举 code 06）
+  SHFS:
+    value: FOB(NGV)
+    source: template
+    evidence: 送货方式默认 FOB(NGV)（半角括号，ERP 下拉原文）
+  KHDH:
+    value: ''
+    source: ''
+    evidence: ''
+  JHRQ:
+    value: ''
+    source: ''
+    evidence: ''
+  WCRQ:
+    value: ''
+    source: ''
+    evidence: ''
+  KHDDH:
+    value: ''
+    source: ''
+    evidence: ''
+  OLD_KHDDH:
+    value: ''
+    source: ''
+    evidence: ''
+  KHDQ:
+    value: ''
+    source: ''
+    evidence: ''
+  SHDQ:
+    value: FOB(NGV)
+    source: template
+    evidence: 送货地区默认 FOB(NGV)（联动下拉、无静态枚举，取值由业务给定；历史导出为空）
+  FSCMC:
+    value: ''
+    source: ''
+    evidence: ''
+  SFYPJ:
+    value: ''
+    source: ''
+    evidence: ''
+  Remark1:
+    value: ''
+    source: ''
+    evidence: ''
+  PXH:
+    value: ''
+    source: template
+    evidence: erp_fixed（ngv.yaml，无条件覆盖）
+  CPSX:
+    value: ''
+    source: ''
+    evidence: ''
+  CPLX:
+    value: ''
+    source: ''
+    evidence: ''
+  ZXLB:
+    value: 普通纸箱
+    source: template
+    evidence: 纸箱类别默认普通纸箱（枚举 code 008；历史导出为空）
+  ZBLX:
+    value: A=B双坑纸板
+    source: template
+    evidence: 纸板类型默认 A=B双坑纸板（枚举 code 002，2026-10-30 定；历史导出的 B3B普通芯 不在下拉里）
+  ZXFS:
+    value: 平装
+    source: template
+    evidence: 装箱方式默认平装（枚举 code 0；历史导出为空）
+  DKMC:
+    value: B3B坑纸板
+    source: template
+    evidence: 底卡名称默认 B3B坑纸板（DKMC 枚举 code 02；历史导出为空）
+  YSLX:
+    value: FOB(拼柜)
+    source: template
+    evidence: 运输类型默认 FOB(拼柜)（枚举 code 015，2026-10-30 定；历史导出是 FOB(底价) 或空）
+  chkXBJF:
+    value: ''
+    source: ''
+    evidence: ''
+  chkZDBJF:
+    value: false
+    source: template
+    evidence: erp_defaults（ngv.yaml，只补空）
+  chkBSYTB:
+    value: false
+    source: template
+    evidence: 不使用台板不勾选：真实语料 18476 份 true 出现 0 次，且与 TBLX=不打卡板 无联动（2026-11-03 语料校准，撤销
+      10-30 的 true）
+  chkBSYJZX:
+    value: false
+    source: template
+    evidence: erp_defaults（ngv.yaml，只补空）
+  ECPMC:
+    value: ''
+    source: ''
+    evidence: ''
+  CPMS:
+    value: ''
+    source: ''
+    evidence: ''
+  BGMS:
+    value: ''
+    source: ''
+    evidence: ''
+  Remark3:
+    value: ''
+    source: ''
+    evidence: ''
+  Remark4:
+    value: '1、氯丙醇化合物1,3-dichloro-2-propanol (DCP) 和 monochloroo-1,2-propanediol (MCPD).Colour
+      Fastness to Perspiration & Saliva 2、EN71:part1,part2,part3 , part9。REACH:Cadmium
+      ,Lead, Phthalates, PAHs,Nickel Release,Organotin compounds,甲醛 ,AZO dyes,REACH
+      SVHC，RoHS，EN62115，EU - TCEP, TCPP & TDCP of 2014/79/EU,DIN 53160 (grade 5),Aniline,Reach
+      Formamide + flame retardants 2014/79/EU for
+
+      foam'
+    source: template
+    evidence: erp_fixed（ngv.yaml，无条件覆盖）
